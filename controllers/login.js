@@ -46,7 +46,7 @@ async function loginUser() {
     console.log("Successfully logged in!");
 
     // FETCH AND DISPLAY REPOSITORIES
-    console.log("\nFetching your cloud repositories...");
+    console.log("\nFetching the cloud repositories...");
     
     try {
       const repoResponse = await axios.get(`http://localhost:3002/repo/user/${userId}`, {
@@ -61,7 +61,6 @@ async function loginUser() {
         repos = repos.data; 
       }
 
-      // Verify that 'repos' is actually an array before we try to loop over it
       if (!Array.isArray(repos) || repos.length === 0) {
         console.log("\nYou don't have any repositories yet.");
         console.log("Go to http://localhost:5173 to create one first!");

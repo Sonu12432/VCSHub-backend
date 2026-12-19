@@ -7,7 +7,6 @@ async function revertRepo(commitID) {
   const commitDir = path.join(commitsPath, commitID);
 
   try {
-    // Checking, does this commit actually exist locally?
     try {
       await fs.access(commitDir);
     } catch (err) {
@@ -15,7 +14,7 @@ async function revertRepo(commitID) {
       console.log(
         "Try running 'node index.js pull' to fetch it from the cloud first!",
       );
-      return; // Stop the function here so it doesn't crash
+      return;
     }
 
     // Setting up the target directory
@@ -24,7 +23,6 @@ async function revertRepo(commitID) {
 
     // Coping files back to the working directory
     for (const file of files) {
-      // only for flat files, fs.cp(..., { recursive: true }) for recursive structure
       await fs.copyFile(path.join(commitDir, file), path.join(parentDir, file));
     }
 

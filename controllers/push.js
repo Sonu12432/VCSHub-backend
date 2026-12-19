@@ -8,9 +8,6 @@ async function pushRepo() {
   const configPath = path.join(repoPath, "config.json");
 
   try {
-    // Get the Repo ID
-    // Assuming when you ran 'vcs init' or cloned the repo, you saved the MongoDB repoId 
-    // into a local .vcs/config.json file so the CLI knows which repo it is working in.
     let repoConfig;
     try {
       const configData = await fs.readFile(configPath, "utf-8");

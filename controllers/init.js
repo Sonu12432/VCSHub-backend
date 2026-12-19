@@ -1,4 +1,4 @@
-// init - to initialize a new git repository with it's repoId. It will create a hidden folder like (.git) and initialize another subfolder in it namely (commits).
+// init - to initialize a new .vcs repository with it's repoId. It will create a hidden folder like (.git) and initialize another subfolder in it namely (commits).
 
 const fs = require("fs").promises;
 const path = require("path");

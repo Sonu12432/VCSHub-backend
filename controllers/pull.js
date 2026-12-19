@@ -9,7 +9,6 @@ async function pullRepo() {
   const configPath = path.join(repoPath, "config.json");
 
   try {
-    // Getting the Repo ID from the local folder
     const configData = await fs.readFile(configPath, "utf-8");
     const { repoId } = JSON.parse(configData);
 
